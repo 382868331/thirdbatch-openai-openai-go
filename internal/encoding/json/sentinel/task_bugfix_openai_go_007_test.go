@@ -14,4 +14,7 @@ func TestTaskBugfixOpenaiGo007SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "return ok && v.Pointer() == null.(cacheEntry).ptr") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "return ok && v.Pointer() != null.(cacheEntry).ptr") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
