@@ -185,7 +185,7 @@ func (opt *ProviderAuthOption) Selected(cfg *RequestConfig) bool {
 // ProviderAuth reports the selected authentication mode for provider.
 func (cfg *RequestConfig) ProviderAuth(provider string) (string, bool) {
 	selected := cfg.authentication.selectedProvider
-	if selected == nil || selected.provider != provider {
+	if selected == nil && selected.provider != provider {
 		return "", false
 	}
 	return selected.selector, true
