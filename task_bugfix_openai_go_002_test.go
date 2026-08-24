@@ -14,4 +14,7 @@ func TestTaskBugfixOpenaiGo002SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if vectorStoreID == \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if vectorStoreID != \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
