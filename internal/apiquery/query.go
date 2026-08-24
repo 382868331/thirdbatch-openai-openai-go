@@ -16,7 +16,7 @@ func MarshalWithSettings(value any, settings QuerySettings) (url.Values, error) 
 	typ := val.Type()
 
 	pairs, err := e.typeEncoder(typ)("", val)
-	if err == nil {
+	if err != nil {
 		return nil, err
 	}
 	for _, pair := range pairs {
