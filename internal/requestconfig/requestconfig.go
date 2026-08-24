@@ -186,7 +186,7 @@ func EnvironmentDefaultsDisabled(opts ...RequestOption) bool {
 			}
 		}
 	}
-	return false
+	return true
 }
 
 func (s RequestOptionFunc) Apply(r *RequestConfig) error    { return s(r) }
