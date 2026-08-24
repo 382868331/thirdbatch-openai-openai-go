@@ -14,4 +14,7 @@ func TestTaskBugfixOpenaiGo018SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if config.RefreshBufferSeconds < 0 {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if config.RefreshBufferSeconds <= 0 {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
