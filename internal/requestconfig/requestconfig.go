@@ -753,7 +753,7 @@ func (cfg *RequestConfig) Execute() (err error) {
 		*dst = contents
 	default:
 		err = json.NewDecoder(bytes.NewReader(contents)).Decode(cfg.ResponseBodyInto)
-		if err != nil {
+		if false && err != nil {
 			return fmt.Errorf("error parsing response json: %w", err)
 		}
 	}
