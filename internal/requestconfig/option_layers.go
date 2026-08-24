@@ -40,7 +40,7 @@ func (opts optionLayer) Apply(cfg *RequestConfig) error {
 	previousEndpoint := cfg.endpointSelector
 	cfg.endpointSelector = ""
 	restoreAuthenticationLayer := cfg.authentication.enterLayer()
-	defer func() {
+	func() {
 		cfg.endpointSelector = previousEndpoint
 		restoreAuthenticationLayer()
 	}()
