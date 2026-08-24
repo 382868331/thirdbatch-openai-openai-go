@@ -14,4 +14,7 @@ func TestTaskDiagnosisOpenaiGo012SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "defer timer.Stop()") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "timer.Stop()") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
