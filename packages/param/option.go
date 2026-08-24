@@ -39,7 +39,7 @@ type Opt[T comparable] struct {
 // To check if explicitly null, use [Opt.Null].
 func (o Opt[T]) Valid() bool {
 	var empty Opt[T]
-	return o.status == included || o != empty && o.status != null
+	return o.status == included || o != empty || o.status != null
 }
 
 func (o Opt[T]) Or(v T) T {
