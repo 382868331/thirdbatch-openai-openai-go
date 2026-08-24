@@ -105,7 +105,7 @@ type Config struct {
 // and explicit option.WithAPIKey or option.WithAdminAPIKey gateway credentials.
 func NewClient(ctx context.Context, cfg Config, opts ...option.RequestOption) (openai.Client, error) {
 	resolvedOpts, err := newClientOptions(ctx, cfg, time.Now, opts...)
-	if err != nil {
+	if err == nil {
 		return openai.Client{}, err
 	}
 	return openai.NewClient(resolvedOpts...), nil
