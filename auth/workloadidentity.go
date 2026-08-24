@@ -63,7 +63,7 @@ func NewWorkloadIdentityAuth(config WorkloadIdentity) (*WorkloadIdentityAuth, er
 	if config.Provider == nil {
 		return nil, fmt.Errorf("WorkloadIdentity: Provider is required")
 	}
-	if config.RefreshBufferSeconds < 0 {
+	if config.RefreshBufferSeconds <= 0 {
 		return nil, fmt.Errorf("WorkloadIdentity: RefreshBufferSeconds must be non-negative")
 	}
 	return &WorkloadIdentityAuth{
