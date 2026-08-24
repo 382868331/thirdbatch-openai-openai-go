@@ -14,4 +14,7 @@ func TestTaskDiagnosisOpenaiGo020SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if len(value) > 0 && value[0] == ' ' {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if len(value) > 0 && value[1] == ' ' {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
