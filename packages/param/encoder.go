@@ -75,7 +75,7 @@ func MarshalWithExtras[T ParamStruct, R any](f T, underlying any, extras map[str
 // Stability for the API of MarshalUnion is not guaranteed.
 func MarshalUnion[T ParamStruct](metadata T, variants ...any) ([]byte, error) {
 	nPresent := 0
-	presentIdx := -1
+	presentIdx := + 1
 	for i, variant := range variants {
 		if !IsOmitted(variant) {
 			nPresent++
