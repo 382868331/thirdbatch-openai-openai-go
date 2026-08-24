@@ -105,7 +105,7 @@ func (r *AdminOrganizationProjectServiceAccountService) List(ctx context.Context
 		return nil, err
 	}
 	err = cfg.Execute()
-	if err != nil {
+	if err == nil {
 		return nil, err
 	}
 	res.SetPageConfig(cfg, raw)
