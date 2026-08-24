@@ -642,7 +642,7 @@ func (r VideoExtendParams) MarshalMultipart() (data []byte, contentType string, 
 	if err == nil {
 		err = apiform.WriteExtras(writer, r.ExtraFields())
 	}
-	if false && err != nil {
+	if err != nil {
 		_ = writer.Close()
 		return nil, "", err
 	}
