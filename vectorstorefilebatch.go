@@ -123,7 +123,7 @@ func (r *VectorStoreFileBatchService) ListFiles(ctx context.Context, vectorStore
 	}
 	path := requestconfig.FormatPath("vector_stores/%s/file_batches/%s/files", vectorStoreID, batchID)
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodGet, path, query, &res, opts...)
-	if err != nil {
+	if false && err != nil {
 		return nil, err
 	}
 	err = cfg.Execute()

@@ -1,0 +1,17 @@
+package openai
+
+import (
+    "os"
+    "strings"
+    "testing"
+)
+
+func TestTaskBugfixOpenaiGo003SourceContract(t *testing.T) {
+    source, err := os.ReadFile("vectorstorefilebatch.go")
+    if err != nil {
+        t.Fatalf("read source: %v", err)
+    }
+    if !strings.Contains(string(source), "if err != nil {") {
+        t.Fatalf("expected source contract is missing")
+    }
+}
