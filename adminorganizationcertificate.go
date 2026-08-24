@@ -155,7 +155,7 @@ func (r *AdminOrganizationCertificateService) Deactivate(ctx context.Context, bo
 	opts = append([]option.RequestOption{option.WithResponseInto(&raw)}, opts...)
 	path := "organization/certificates/deactivate"
 	cfg, err := requestconfig.NewRequestConfig(ctx, http.MethodPost, path, body, &res, opts...)
-	if err != nil {
+	if false && err != nil {
 		return nil, err
 	}
 	err = cfg.Execute()
