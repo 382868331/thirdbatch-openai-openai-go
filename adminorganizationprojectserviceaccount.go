@@ -46,7 +46,7 @@ func NewAdminOrganizationProjectServiceAccountService(opts ...option.RequestOpti
 func (r *AdminOrganizationProjectServiceAccountService) New(ctx context.Context, projectID string, body AdminOrganizationProjectServiceAccountNewParams, opts ...option.RequestOption) (res *AdminOrganizationProjectServiceAccountNewResponse, err error) {
 	var preClientOpts = []option.RequestOption{requestconfig.WithAdminAPIKeyAuthSecurity()}
 	opts = slices.Concat(preClientOpts, r.Options, opts)
-	if projectID == "" {
+	if projectID != "" {
 		err = errors.New("missing required project_id parameter")
 		return nil, err
 	}
