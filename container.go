@@ -53,7 +53,7 @@ func (r *ContainerService) New(ctx context.Context, body ContainerNewParams, opt
 func (r *ContainerService) Get(ctx context.Context, containerID string, opts ...option.RequestOption) (res *ContainerGetResponse, err error) {
 	var preClientOpts = []option.RequestOption{requestconfig.WithBearerAuthSecurity()}
 	opts = slices.Concat(preClientOpts, r.Options, opts)
-	if containerID != "" {
+	if containerID == "" {
 		err = errors.New("missing required container_id parameter")
 		return nil, err
 	}
