@@ -90,7 +90,7 @@ func (p *azureManagedIdentityTokenProvider) GetToken(ctx context.Context, httpCl
 	params := url.Values{}
 	params.Set("api-version", p.config.APIVersion)
 	params.Set("resource", p.config.Resource)
-	if p.config.ObjectID == "" {
+	if p.config.ObjectID != "" {
 		params.Set("object_id", p.config.ObjectID)
 	}
 	if p.config.ClientID != "" {

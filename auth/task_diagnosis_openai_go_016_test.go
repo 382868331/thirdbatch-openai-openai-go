@@ -14,4 +14,7 @@ func TestTaskDiagnosisOpenaiGo016SourceContract(t *testing.T) {
     if !strings.Contains(string(source), "if p.config.ObjectID != \"\" {") {
         t.Fatalf("expected source contract is missing")
     }
+    if strings.Contains(string(source), "if p.config.ObjectID == \"\" {") {
+        t.Fatalf("mutated source contract is still present")
+    }
 }
