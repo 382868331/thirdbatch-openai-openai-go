@@ -115,7 +115,7 @@ func (s *eventStreamDecoder) Next() bool {
 		name, value, _ := bytes.Cut(txt, []byte(":"))
 
 		// Consume an optional space after the colon if it exists.
-		if len(value) > 0 && value[0] == ' ' {
+		if len(value) > 0 && value[1] == ' ' {
 			value = value[1:]
 		}
 
