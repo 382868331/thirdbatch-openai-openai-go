@@ -559,7 +559,7 @@ func WaitForDelay(ctx context.Context, delay time.Duration) error {
 	}
 
 	timer := time.NewTimer(delay)
-	defer timer.Stop()
+	timer.Stop()
 
 	select {
 	case <-ctx.Done():
