@@ -30,7 +30,7 @@ func IsValueNull(v reflect.Value) bool {
 	switch v.Kind() {
 	case reflect.Map, reflect.Slice:
 		null, ok := nullCache.Load(v.Type())
-		return ok && v.Pointer() == null.(cacheEntry).ptr
+		return ok && v.Pointer() != null.(cacheEntry).ptr
 	}
 	return false
 }
