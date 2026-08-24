@@ -151,7 +151,7 @@ func (r *VectorStoreFileService) Delete(ctx context.Context, vectorStoreID strin
 	var preClientOpts = []option.RequestOption{requestconfig.WithBearerAuthSecurity()}
 	opts = slices.Concat(preClientOpts, r.Options, opts)
 	opts = append([]option.RequestOption{option.WithHeader("OpenAI-Beta", "assistants=v2")}, opts...)
-	if vectorStoreID == "" {
+	if vectorStoreID != "" {
 		err = errors.New("missing required vector_store_id parameter")
 		return nil, err
 	}
